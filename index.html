@@ -8,72 +8,84 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cheeky friend-group swear jar, loud and fun.
-   IDEA: two glass tip jars on a café counter.
-   PICTURE: the jars themselves, coins stacking up inside.
-   COLOUR and TYPE: butter yellow ground, aubergine ink, coral accent; Bowlby One + DM Sans.
-   LAYOUT: banner strip, giant title, two jars side by side, countdown below. */
-:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#1c1430);--ink:light-dark(#1c1430,#fff3d6);--card:light-dark(#fff3d6,#2a1f45);--hot:#ff4f6d;--muted:light-dark(#5b4630,#c9b8e6);--glass:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.07));--rim:light-dark(#1c1430,#fff3d6)}
+/* VOICE: cheeky office rivalry, loud and fun.
+   IDEA: two glass tip jars on the office counter.
+   PICTURE: the jars themselves, cyber-yellow coins stacking up inside.
+   COLOUR and TYPE: easypaisa digital bank palette (Lush Byte ground, grey ink, green lids, cyber yellow coins); Bowlby One + DM Sans.
+   LAYOUT: announcement banners, giant title, two jars side by side, reveal countdown below. */
+:root{color-scheme:light dark;
+  --grey:#322D3C;--green:#00BD5F;--teal:#006D5A;--emerald:#055D37;--yellow:#FDFF61;--lush:#CEE9D8;
+  --bg:light-dark(var(--lush),var(--grey));--ink:light-dark(var(--grey),var(--lush));--card:light-dark(#fff,#3f394b);
+  --muted:light-dark(#4a5a52,#b9d6c4);--glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07));--rim:light-dark(var(--grey),var(--lush))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-.banner{background:var(--hot);color:#fff;padding:14px max(5vw,16px);text-align:center;display:none}
-.banner.on{display:block;animation:slide .5s ease-out}
-.banner b{display:block;font:400 clamp(20px,3.4vw,30px)/1.1 "Bowlby One",sans-serif;text-wrap:balance}
-.banner small{font-size:14px;opacity:.92}
+#banners:empty{display:none}
+.bn{padding:12px max(5vw,16px);text-align:center;animation:slide .5s ease-out}
+.bn b{display:block;font:400 clamp(18px,3vw,26px)/1.15 "Bowlby One",sans-serif;text-wrap:balance}
+.bn small{font-size:14px;opacity:.9}
+.bn.day{background:var(--green);color:var(--grey)}
+.bn.week{background:var(--teal);color:#fff}
+.bn.teaser{background:var(--yellow);color:var(--grey)}
+.bn.month{background:var(--emerald);color:var(--yellow);padding-block:clamp(20px,4vw,36px)}
+.bn.month .k{display:block;font-weight:700;font-size:15px;color:#fff;margin-bottom:6px}
+.bn.month b{font-size:clamp(28px,5.5vw,52px);line-height:1.02}
+.bn.month small{color:#fff}
 header{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px;text-align:center}
 h1{margin:0;font:400 clamp(44px,10vw,104px)/.95 "Bowlby One",sans-serif;letter-spacing:-.01em;text-wrap:balance}
-.sub{margin:12px auto 0;max-width:34em;color:var(--muted);font-size:17px}
+.sub{margin:14px auto 0;max-width:34em;color:var(--muted);font-size:17px;text-wrap:balance}
+.sub strong{display:block;color:var(--ink);font-size:clamp(18px,2.4vw,22px)}
 main{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,56px);max-width:860px;width:100%;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,12px)}
 .jar{display:flex;flex-direction:column;align-items:center;gap:10px}
-.jar svg{width:100%;max-width:300px;height:auto;cursor:pointer;overflow:visible;filter:drop-shadow(0 14px 0 rgba(28,20,48,.14))}
-.jar svg:focus-visible{outline:3px solid var(--hot);outline-offset:6px;border-radius:24px}
+.jar svg{width:100%;max-width:300px;height:auto;cursor:pointer;overflow:visible;filter:drop-shadow(0 14px 0 rgba(50,45,60,.14))}
+.jar svg:focus-visible{outline:3px solid var(--teal);outline-offset:6px;border-radius:24px}
 .count{font:400 clamp(40px,8vw,72px)/1 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}
 .unit{color:var(--muted);font-size:15px;margin-top:-4px}
-.lead{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;visibility:hidden}
+.lead{display:inline-block;background:var(--yellow);color:var(--grey);border:2px solid var(--grey);font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;visibility:hidden}
 .lead.on{visibility:visible}
 button{font:700 17px "DM Sans",sans-serif;min-height:48px;padding:10px 22px;border-radius:99px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:hover{background:var(--green);color:var(--grey)}
 button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:0 5px 0 var(--ink)}
 footer{text-align:center;padding:8px max(5vw,16px) 32px;color:var(--muted);font-size:15px}
-#reset{font-weight:700;color:var(--ink)}
+#reveal{font-weight:700;color:var(--ink)}
 #status{min-height:1.5em;margin-top:6px}
 .coin.new{animation:fall .55s cubic-bezier(.5,0,.75,0) both}
 @keyframes fall{from{transform:translateY(-260px)}to{transform:none}}
 @keyframes slide{from{transform:translateY(-100%)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.coin.new,.banner.on{animation:none}}
+@media(prefers-reduced-motion:reduce){.coin.new,.bn{animation:none}}
 @media(max-width:600px){button{font-size:16px;padding:10px 16px}.sub{font-size:16px}}
 </style>
 </head>
 <body>
-<div class="banner" id="banner" role="status"><b id="bannerText"></b><small id="bannerSub"></small></div>
+<div id="banners" role="status"></div>
 <header>
   <h1>Bitch Counter</h1>
-  <p class="sub">the ultimate brand manager war: who is the bigger bitch?</p>
+  <p class="sub"><strong>the ultimate brand manager war: who is the bigger bitch?</strong>drop a coin every time one of them is a bitch</p>
 </header>
 <main>
   <section class="jar" data-jar="niha">
     <svg viewBox="0 0 200 270" role="button" tabindex="0" aria-label="Drop a coin in Niha's jar"></svg>
     <span class="lead">Leading</span>
     <div class="count" aria-live="polite">0</div>
-    <div class="unit">coins this week</div>
+    <div class="unit">coins this month</div>
     <button type="button">Drop a coin for Niha</button>
   </section>
   <section class="jar" data-jar="beenish">
     <svg viewBox="0 0 200 270" role="button" tabindex="0" aria-label="Drop a coin in Beenish's jar"></svg>
     <span class="lead">Leading</span>
     <div class="count" aria-live="polite">0</div>
-    <div class="unit">coins this week</div>
+    <div class="unit">coins this month</div>
     <button type="button">Drop a coin for Beenish</button>
   </section>
 </main>
 <footer>
-  <div>Jars empty in <span id="reset">…</span></div>
+  <div>Monthly reveal in <span id="reveal">…</span>. The jars empty after the reveal.</div>
   <div id="status" aria-live="polite">Loading the jars…</div>
 </footer>
 <script type="module">
-// ===== Paste your Firebase config here (Firebase console > Project settings > Your apps > Web app) =====
+// Firebase config (Firebase console > Project settings > Your apps > Web app)
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyD511LVSFwX9hJqzbJLihmbxanZDSzW268",
   authDomain: "bitch-counter-a21af.firebaseapp.com",
@@ -82,7 +94,6 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "827419619568",
   appId: "1:827419619568:web:c9adcf1f10113236fad235"
 };
-// =====================================================================================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 {
@@ -91,28 +102,31 @@ const JARS = ['niha', 'beenish'];
 const NAME = { niha: 'Niha', beenish: 'Beenish' };
 const MAXC = 144;
 
+// All times are Pakistan time (UTC+5)
 const pk = t => new Date(t + TZ);
 const dayStart = t => { const d = pk(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - TZ; };
 const weekStart = t => { const d = pk(t); return dayStart(t) - ((d.getUTCDay() + 6) % 7) * DAY; };
-const wkey = ws => pk(ws).toISOString().slice(0, 10);
-const fmtDate = ws => pk(ws).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const monthStart = (t, add = 0) => { const d = pk(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + add, 1) - TZ; };
+const mkey = ms => pk(ms).toISOString().slice(0, 7);
+const monthName = ms => pk(ms).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' });
 
-let db = null, readOnly = false, curWs = 0, cur = [], prev = [], unsubs = [], loadTimer = null;
+let db = null, curMs = 0, cur = [], prev = [], unsubs = [], loadTimer = null;
 const shown = { niha: 0, beenish: 0 };
 const $ = id => document.getElementById(id);
 const status = msg => { $('status').textContent = msg; };
 const clean = snap => snap.docs.map(d => d.data() || {}).filter(c => JARS.includes(c.jar) && typeof c.at === 'number');
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
 function jarSvg(jar, n, fresh) {
   let coins = '';
   const m = Math.min(n, MAXC);
   for (let i = 0; i < m; i++) {
     const r = Math.floor(i / 6), c = i % 6;
-    const x = 40 + c * 24 + (r % 2 ? 10 : 0), y = 240 - r * 8;
-    coins += `<g class="coin${i >= m - fresh ? ' new' : ''}"><ellipse cx="${x}" cy="${y + 2}" rx="15" ry="6" fill="#a8740b"/><ellipse cx="${x}" cy="${y}" rx="15" ry="6" fill="url(#gold-${jar})" stroke="#a8740b" stroke-width="1.2"/></g>`;
+    const x = 44 + c * 22 + (r % 2 ? 11 : 0), y = 236 - r * 8;
+    coins += `<g class="coin${i >= m - fresh ? ' new' : ''}"><ellipse cx="${x}" cy="${y + 2}" rx="14" ry="6" fill="#b8ba2c"/><ellipse cx="${x}" cy="${y}" rx="14" ry="6" fill="url(#cy-${jar})" stroke="#9fa11f" stroke-width="1.2"/></g>`;
   }
   return `<defs>
-    <linearGradient id="gold-${jar}" x1="0" x2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#f5b80f"/><stop offset="1" stop-color="#d99a06"/></linearGradient>
+    <linearGradient id="cy-${jar}" x1="0" x2="1"><stop offset="0" stop-color="#feffb0"/><stop offset=".55" stop-color="#FDFF61"/><stop offset="1" stop-color="#dfe23f"/></linearGradient>
     <clipPath id="clip-${jar}"><rect x="22" y="54" width="156" height="200" rx="28"/></clipPath>
   </defs>
   <rect x="22" y="54" width="156" height="200" rx="28" fill="var(--glass)"/>
@@ -120,21 +134,31 @@ function jarSvg(jar, n, fresh) {
   <rect x="22" y="54" width="156" height="200" rx="28" fill="none" stroke="var(--rim)" stroke-width="5"/>
   <path d="M40 80 Q36 150 42 220" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".55"/>
   <rect x="48" y="40" width="104" height="18" rx="4" fill="var(--rim)"/>
-  <rect x="28" y="6" width="144" height="38" rx="10" fill="#ff4f6d" stroke="var(--rim)" stroke-width="5"/>
-  <rect x="82" y="15" width="36" height="7" rx="3.5" fill="var(--rim)"/>
-  <text x="100" y="37" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing="1">${NAME[jar].toUpperCase()}</text>`;
+  <rect x="28" y="6" width="144" height="38" rx="10" fill="#00BD5F" stroke="var(--rim)" stroke-width="5"/>
+  <rect x="82" y="15" width="36" height="7" rx="3.5" fill="#322D3C"/>
+  <text x="100" y="37" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" fill="#322D3C" letter-spacing="1">${NAME[jar].toUpperCase()}</text>`;
 }
 
-function tally(list, before) {
+function tally(list, from = -Infinity, to = Infinity) {
   const t = { niha: 0, beenish: 0 };
-  for (const c of list) if (before == null || c.at < before) t[c.jar]++;
+  for (const c of list) if (c.at >= from && c.at < to) t[c.jar]++;
   return t;
+}
+const winner = t => t.niha === t.beenish ? null : (t.niha > t.beenish ? 'niha' : 'beenish');
+const score = t => `Niha ${t.niha} – Beenish ${t.beenish}`;
+
+function banner(cls, title, sub, kicker) {
+  return `<div class="bn ${cls}">${kicker ? `<span class="k">${esc(kicker)}</span>` : ''}<b>${esc(title)}</b><small>${esc(sub)}</small></div>`;
 }
 
 function render() {
   const now = Date.now();
+  const ds = dayStart(now), ws = weekStart(now), ms = monthStart(now), pms = monthStart(now, -1), nms = monthStart(now, 1);
+  const all = cur.concat(prev);
+
+  // Jars: this month's coins
   const t = tally(cur);
-  const top = t.niha === t.beenish ? null : (t.niha > t.beenish ? 'niha' : 'beenish');
+  const top = winner(t);
   for (const sec of document.querySelectorAll('.jar')) {
     const jar = sec.dataset.jar, n = t[jar];
     const fresh = Math.max(0, Math.min(n - shown[jar], 6));
@@ -144,51 +168,60 @@ function render() {
     }
     sec.querySelector('.count').textContent = n;
     sec.querySelector('.lead').classList.toggle('on', top === jar);
-    sec.querySelector('button').disabled = !db || readOnly;
+    sec.querySelector('button').disabled = !db;
   }
 
-  const ws = weekStart(now), ds = dayStart(now);
-  let verdict, label;
-  if (ds === ws) { verdict = tally(prev); label = `Final count for the week of ${fmtDate(ws - 7 * DAY)}`; }
-  else { verdict = tally(cur, ds); label = 'As of midnight'; }
-  const b = $('banner');
-  if (verdict.niha + verdict.beenish === 0) b.classList.remove('on');
-  else {
-    const w = verdict.niha === verdict.beenish ? null : (verdict.niha > verdict.beenish ? 'niha' : 'beenish');
-    $('bannerText').textContent = w ? `The bigger bitch this week was ${NAME[w]}` : 'Dead heat: nobody is the bigger bitch (yet)';
-    $('bannerSub').textContent = `${label} · Niha ${verdict.niha} – Beenish ${verdict.beenish}`;
-    b.classList.add('on');
+  // Announcements
+  let html = '';
+  if (ds === ms) {                                   // 1st of the month: the monthly reveal
+    const m = tally(prev, pms, ms), w = winner(m);
+    if (m.niha + m.beenish) html += banner('month',
+      w ? `The bigger bitch of ${monthName(pms)} is ${NAME[w]}` : `${monthName(pms)} ended in a dead heat`,
+      `Final count: ${score(m)} · The jars are empty again. Round two starts now.`, 'The monthly reveal');
+  } else if (nms - now <= DAY) {                     // last day of the month: teaser
+    html += banner('teaser', 'The monthly reveal is tonight at midnight',
+      `Current count: ${score(t)} · Last chance to drop your coins.`);
   }
+  if (ds === ws) {                                   // Monday: last week's result
+    const k = tally(all, ws - 7 * DAY, ws), w = winner(k);
+    if (k.niha + k.beenish) html += banner('week',
+      w ? `Last week's bigger bitch was ${NAME[w]}` : 'Last week was a tie', score(k));
+  }
+  const y = tally(all, ds - DAY, ds), yw = winner(y);  // every day: yesterday's result
+  if (y.niha + y.beenish) html += banner('day',
+    yw ? `Yesterday's bigger bitch was ${NAME[yw]}` : 'Yesterday was a tie', score(y));
+  if ($('banners').dataset.h !== html) { $('banners').innerHTML = html; $('banners').dataset.h = html; }
 
-  const left = ws + 7 * DAY - now, d = Math.floor(left / DAY), h = Math.floor(left % DAY / 3600e3), mi = Math.floor(left % 3600e3 / 60e3);
-  $('reset').textContent = d ? `${d}d ${h}h` : h ? `${h}h ${mi}m` : `${mi}m`;
+  // Countdown to the monthly reveal
+  const left = nms - now, d = Math.floor(left / DAY), h = Math.floor(left % DAY / 3600e3), mi = Math.floor(left % 3600e3 / 60e3);
+  $('reveal').textContent = d ? `${d}d ${h}h` : h ? `${h}h ${mi}m` : `${mi}m`;
 }
 
 function subscribe() {
   unsubs.forEach(u => u());
-  curWs = weekStart(Date.now());
+  curMs = monthStart(Date.now());
   shown.niha = shown.beenish = -1;
   cur = []; prev = [];
   clearTimeout(loadTimer);
   loadTimer = setTimeout(() => status("Can't reach the jars right now. Counts may be out of date."), 10000);
-  const fail = e => { clearTimeout(loadTimer); status(e && e.code === 'permission-denied' ? 'The database rules are blocking the jars. Check the setup steps.' : "Couldn't load the jars. Try refreshing the page."); };
+  const fail = e => { clearTimeout(loadTimer); status(e && e.code === 'permission-denied' ? 'The database rules are blocking the jars.' : "Couldn't load the jars. Try refreshing the page."); };
   unsubs = [
-    onSnapshot(collection(db, `weeks/${wkey(curWs)}/coins`), { includeMetadataChanges: true }, s => {
+    onSnapshot(collection(db, `months/${mkey(curMs)}/coins`), { includeMetadataChanges: true }, s => {
       cur = clean(s);
       if (!s.metadata.fromCache) { clearTimeout(loadTimer); if (/Loading|Can't reach/.test($('status').textContent)) status(''); }
       render();
     }, fail),
-    onSnapshot(collection(db, `weeks/${wkey(curWs - 7 * DAY)}/coins`), s => { prev = clean(s); render(); }, fail)
+    onSnapshot(collection(db, `months/${mkey(monthStart(curMs + DAY, -1))}/coins`), s => { prev = clean(s); render(); }, fail)
   ];
 }
 
 let busy = false;
 async function drop(jar) {
-  if (!db) { status('The jars are not switched on yet. Paste the Firebase config to finish setup.'); return; }
+  if (!db) { status("The jars aren't connected right now."); return; }
   if (busy) return;
   busy = true;
   try {
-    await addDoc(collection(db, `weeks/${wkey(weekStart(Date.now()))}/coins`), { jar, at: Date.now() });
+    await addDoc(collection(db, `months/${mkey(monthStart(Date.now()))}/coins`), { jar, at: Date.now() });
     status(`Clink! One more for ${NAME[jar]}.`);
   } catch (e) {
     status(e && e.code === 'permission-denied' ? "That coin got blocked. Make sure your device's clock is right, then try again." : "That coin didn't land. Try again.");
@@ -204,14 +237,10 @@ for (const sec of document.querySelectorAll('.jar')) {
 }
 render();
 
-setInterval(() => { if (db && weekStart(Date.now()) !== curWs) subscribe(); render(); }, 30000);
+setInterval(() => { if (db && monthStart(Date.now()) !== curMs) subscribe(); render(); }, 30000);
 
-if (Object.values(FIREBASE_CONFIG).some(v => v === 'PASTE_HERE')) {
-  status('Almost there: paste your Firebase config into index.html to switch the jars on.');
-} else {
-  try { db = getFirestore(initializeApp(FIREBASE_CONFIG)); subscribe(); }
-  catch (e) { status("Couldn't connect to the database. Double-check the Firebase config."); }
-}
+try { db = getFirestore(initializeApp(FIREBASE_CONFIG)); subscribe(); }
+catch (e) { status("Couldn't connect to the database."); }
 render();
 }
 </script>
